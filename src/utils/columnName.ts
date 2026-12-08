@@ -30,13 +30,13 @@ export function getExpectedName(propertyName: string, prefer: Prefer): string {
 
 export function getStaticNameProperty(
     objectArgument: TSESTree.CallExpressionArgument | undefined,
-): TSESTree.Property | undefined {
+): TSESTree.ObjectExpressionPropertyNonComputedName | undefined {
     if (!objectArgument || objectArgument.type !== AST_NODE_TYPES.ObjectExpression) {
         return undefined;
     }
 
     return objectArgument.properties.find(
-        (property): property is TSESTree.Property =>
+        (property): property is TSESTree.ObjectExpressionPropertyNonComputedName =>
             property.type === AST_NODE_TYPES.Property &&
             property.key.type === AST_NODE_TYPES.Identifier &&
             property.key.name === 'name',
